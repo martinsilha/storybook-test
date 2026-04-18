@@ -1,0 +1,10 @@
+{
+    "editor.suggest.showWords": false,
+    "editor.suggest.showSnippets": false,
+    "editor.snippetSuggestions": "none",
+    "js/ts.suggest.autoImports": false,
+    "js/ts.preferences.includePackageJsonAutoImports": "off",
+    "editor.quickSuggestions": {
+        "strings": false
+    }
+}
