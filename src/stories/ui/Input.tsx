@@ -13,6 +13,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
     fullWidth?: boolean;
     /** Fires with parsed string value after onChange */
     onValueChange?: (value: string, event: ChangeEvent<HTMLInputElement>) => void;
+    /**  */
 }
 
 export const Input = ({

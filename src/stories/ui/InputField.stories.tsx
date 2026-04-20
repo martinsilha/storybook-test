@@ -150,9 +150,9 @@ const paddedLayoutParameters: InputFieldStoryParameters = {
 
 const meta = {
     id: 'molecules-forms-input-field',
-    title: 'Molecules/Forms/InputField',
+    title: 'Molecules/InputField',
     component: InputField,
-    tags: ['autodocs', 'new', 'code-only'],
+    tags: ['autodocs', 'code-only'],
     parameters,
     args,
     argTypes,

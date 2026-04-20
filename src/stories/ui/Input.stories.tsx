@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
-import { Input } from './Input';
 import styles from './Input.module.css';
+import { Input } from './Input';
 
 const sizeOptions = ['small', 'default'] as const;
 const stateOptions = ['default', 'success', 'error'] as const;
