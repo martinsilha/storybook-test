@@ -23,12 +23,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const RawRender: Story = {
-  parameters: {
-    layout: 'fullscreen',
-  },
-};
-
 export const LoggedIn: Story = {
   args: {
     user: {

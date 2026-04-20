@@ -1,0 +1,89 @@
+.input {
+    --input-border: #d6d9e0;
+    --input-border-hover: #b8becc;
+    --input-border-focus: #1ea7fd;
+    --input-bg: #ffffff;
+    --input-text: #151823;
+    --input-placeholder: #6a7184;
+    --input-error: #b42318;
+    --input-success: #0f7b38;
+    --input-readonly-bg: #f4f5f8;
+    --input-disabled-bg: #eef1f5;
+    width: 280px;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--input-text);
+    transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.input--fullWidth {
+    width: 100%;
+}
+
+:global(:root[data-theme='dark']) .input {
+    --input-border: #424a5f;
+    --input-border-hover: #5d6680;
+    --input-border-focus: #5ab8ff;
+    --input-bg: #0f1422;
+    --input-text: #f0f4ff;
+    --input-placeholder: #9ba4bc;
+    --input-readonly-bg: #1a2235;
+    --input-disabled-bg: #222c41;
+}
+
+.input--default {
+    font-size: 15px;
+    line-height: 1.45;
+    padding: 11px 14px;
+}
+
+.input--small {
+    width: 240px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 8px 12px;
+}
+
+.input:hover:not(:disabled) {
+    border-color: var(--input-border-hover);
+}
+
+.input:focus-visible {
+    outline: none;
+    border-color: var(--input-border-focus);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--input-border-focus) 25%, transparent);
+}
+
+.input--error {
+    border-color: var(--input-error);
+}
+
+.input--error:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--input-error) 20%, transparent);
+}
+
+.input--success {
+    border-color: var(--input-success);
+}
+
+.input::placeholder {
+    color: var(--input-placeholder);
+}
+
+.input:disabled {
+    cursor: not-allowed;
+    background: var(--input-disabled-bg);
+    opacity: 0.8;
+}
+
+.input:read-only:not(:disabled) {
+    background: var(--input-readonly-bg);
+}
+
+.comparisonStack {
+    display: grid;
+    gap: 14px;
+    min-width: min(540px, 92vw);
+}

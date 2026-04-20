@@ -11,7 +11,6 @@ type ButtonStory = StoryObj<ButtonMeta>;
 type ButtonParameters = NonNullable<ButtonMeta['parameters']>;
 type ButtonArgs = NonNullable<ButtonMeta['args']>;
 type ButtonArgTypes = NonNullable<ButtonMeta['argTypes']>;
-type ButtonDecorators = NonNullable<ButtonMeta['decorators']>;
 type ButtonStoryParameters = NonNullable<ButtonStory['parameters']>;
 
 const parameters: ButtonParameters = {
@@ -30,10 +29,10 @@ const parameters: ButtonParameters = {
 
 const args: ButtonArgs = {
     label: 'Reference Button',
-    primary: false,
+    variant: 'secondary',
     size: 'default',
     disabled: false,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#f2f2f2',
     onClick: fn(),
 };
 
@@ -45,12 +44,13 @@ const argTypes: ButtonArgTypes = {
             category: 'Content',
         },
     },
-    primary: {
-        control: 'boolean',
-        description: 'Uses primary brand styling when true',
+    variant: {
+        control: 'inline-radio',
+        options: ['primary', 'secondary'],
+        description: 'Visual style variant',
         table: {
             category: 'Appearance',
-            defaultValue: { summary: 'false' },
+            defaultValue: { summary: 'secondary' },
         },
     },
     size: {
@@ -59,7 +59,7 @@ const argTypes: ButtonArgTypes = {
         description: 'Button size variant',
         table: {
             category: 'Appearance',
-            defaultValue: { summary: 'medium' },
+            defaultValue: { summary: 'default' },
         },
     },
     backgroundColor: {
@@ -86,18 +86,6 @@ const argTypes: ButtonArgTypes = {
     },
 };
 
-const decorators: ButtonDecorators = [
-    (Story, context) => {
-        if (context.parameters.rawCanvas) {
-            return <Story />;
-        }
-
-        return (
-            <Story />
-        );
-    },
-];
-
 const paddedLayoutParameters: ButtonStoryParameters = {
     layout: 'padded',
 };
@@ -115,13 +103,13 @@ const focusStateParameters: ButtonStoryParameters = {
 };
 
 const meta = {
-    title: 'Reference/Button',
+    // id: 'atoms-button',
+    title: 'Atoms/Button',
     component: Button,
-    tags: ['autodocs', 'alpha'],
+    tags: ['autodocs', 'code-only'],
     parameters,
     args,
     argTypes,
-    decorators,
 } satisfies ButtonMeta;
 
 export default meta;
@@ -129,23 +117,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
 
-export const RawRender: Story = {
-    parameters: {
-        layout: 'fullscreen',
-        rawCanvas: true,
-    },
-};
-
 export const Primary: Story = {
     args: {
-        primary: true,
         label: 'Primary Action',
+        variant: 'primary',
     },
 };
 
 export const Secondary: Story = {
     args: {
         label: 'Secondary Action',
+        variant: 'secondary',
     },
 };
 
@@ -159,7 +141,7 @@ export const CustomColor: Story = {
 export const Hovered: Story = {
     args: {
         label: 'Hovered',
-        primary: true,
+        variant: 'primary',
     },
     parameters: hoverStateParameters,
 };
@@ -167,7 +149,7 @@ export const Hovered: Story = {
 export const Focused: Story = {
     args: {
         label: 'Focused',
-        primary: true,
+        variant: 'primary',
     },
     parameters: focusStateParameters,
 };
@@ -213,8 +195,8 @@ export const VariantsComparison: Story = {
     parameters: paddedLayoutParameters,
     render: (renderArgs) => (
         <div className={styles.comparisonRow}>
-            <Button {...renderArgs} primary label="Primary" />
-            <Button {...renderArgs} primary={false} label="Secondary" />
+            <Button {...renderArgs} variant="primary" label="Primary" />
+            <Button {...renderArgs} variant="secondary" label="Secondary" />
         </div>
     ),
 };

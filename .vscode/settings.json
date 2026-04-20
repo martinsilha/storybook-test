@@ -6,5 +6,8 @@
     "js/ts.preferences.includePackageJsonAutoImports": "off",
     "editor.quickSuggestions": {
         "strings": false
-    }
+    },
+    "cSpell.words": [
+        "autodocs"
+    ]
 }

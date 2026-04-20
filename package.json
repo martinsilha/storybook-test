@@ -8,8 +8,8 @@
         "build": "next build",
         "start": "next start",
         "lint": "eslint",
-        "storybook:verify-raw-render": "node scripts/verify-storybook-raw-render.mjs",
-        "prebuild-storybook": "node scripts/verify-storybook-raw-render.mjs",
+        "storybook:verify-tags": "node scripts/verify-story-tags.mjs",
+        "prebuild-storybook": "npm run storybook:verify-tags",
         "storybook": "storybook dev -p 6006",
         "build-storybook": "storybook build"
     },

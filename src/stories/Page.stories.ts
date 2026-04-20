@@ -16,12 +16,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const RawRender: Story = {
-  parameters: {
-    layout: 'fullscreen',
-  },
-};
-
 export const LoggedOut: Story = {};
 
 // More on component testing: https://storybook.js.org/docs/writing-tests/interaction-testing

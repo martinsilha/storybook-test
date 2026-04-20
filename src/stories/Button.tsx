@@ -2,19 +2,21 @@ import type { ButtonHTMLAttributes } from 'react';
 import styles from './Button.module.css';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-    /** Is this the principal call to action on the page? */
-    primary?: boolean;
+    /** Visual style variant */
+    variant?: 'primary' | 'secondary';
     /** What background color to use */
     backgroundColor?: string;
     /** How large should the button be? */
     size?: 'small' | 'default' | 'full-width';
     /** Button contents */
     label: string;
+    /** Button type from HTML */
+    type?: 'button' | 'reset' | 'submit';
 }
 
-/** Primary UI component for user interaction */
 export const Button = ({
-    primary = false,
+    type = 'button',
+    variant = 'secondary',
     size = 'default',
     backgroundColor,
     label,
@@ -22,13 +24,13 @@ export const Button = ({
     style,
     ...props
 }: ButtonProps) => {
-    const mode = primary ? styles['button--primary'] : styles['button--secondary'];
+    const variantClass = styles[`button--${variant}`];
     const mergedStyle = backgroundColor ? { ...style, backgroundColor } : style;
 
     return (
         <button
-            type="button"
-            className={[styles.button, styles[`button--${size}`], mode, className].filter(Boolean).join(' ')}
+            type={type}
+            className={[styles.button, styles[`button--${size}`], variantClass, className].filter(Boolean).join(' ')}
             style={mergedStyle}
             {...props}
         >

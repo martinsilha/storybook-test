@@ -3,6 +3,7 @@ import '../src/app/globals.css';
 
 type Theme = 'light' | 'dark';
 type Locale = 'en-US' | 'ar';
+type Motion = 'full' | 'reduced';
 
 type PreviewGlobalTypes = NonNullable<Preview['globalTypes']>;
 type PreviewInitialGlobals = NonNullable<Preview['initialGlobals']>;
@@ -31,11 +32,24 @@ const globalTypes: PreviewGlobalTypes = {
             dynamicTitle: true,
         },
     },
+    motion: {
+        description: 'Global motion preference for all stories',
+        toolbar: {
+            title: 'Motion',
+            icon: 'time',
+            items: [
+                { value: 'full', title: 'Full motion', right: 'Default' },
+                { value: 'reduced', title: 'Reduced motion', right: 'A11y' },
+            ],
+            dynamicTitle: true,
+        },
+    },
 };
 
 const initialGlobals: PreviewInitialGlobals = {
     theme: 'light',
     locale: 'en-US',
+    motion: 'full',
 };
 
 const decorators: PreviewDecorators = [
@@ -43,15 +57,31 @@ const decorators: PreviewDecorators = [
         const root = document.documentElement;
         const theme = (globals.theme as Theme) ?? 'light';
         const locale = (globals.locale as Locale) ?? 'en-US';
+        const motion = (globals.motion as Motion) ?? 'full';
 
         root.dataset.theme = theme;
         root.lang = locale;
         root.dir = locale === 'ar' ? 'rtl' : 'ltr';
+        root.dataset.motion = motion;
         return Story();
     },
 ];
 
 const parameters: PreviewParameters = {
+    options: {
+        storySort: {
+            order: [
+                'Introduction',
+                'Foundations',
+                'Atoms',
+                'Molecules',
+                'Organisms',
+                'Templates',
+                'Pages',
+                'Experimental'
+            ]
+        }
+    },
     nextjs: {
         appDirectory: true,
     },
